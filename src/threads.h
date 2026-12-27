@@ -8,10 +8,10 @@
 enum { THREAD_COUNT = 5, INCREMENTS_PER_THREAD = 200000 };
 
 /**
- * Report a nonzero pthread error code.
- * @param operation NUL-terminated name of the failed pthread operation.
- * @param error Error number returned directly by the pthread function.
- * @return None.
+ * Выводит ненулевой код ошибки pthread.
+ * @param operation Строка с именем операции pthread, оканчивающаяся нулевым байтом.
+ * @param error Код ошибки, возвращённый функцией pthread.
+ * @return Без возвращаемого значения.
  */
 static inline void report_thread_error(const char *operation, int error)
 {
@@ -19,11 +19,12 @@ static inline void report_thread_error(const char *operation, int error)
 }
 
 /**
- * Start five joinable threads and join all successfully started threads.
- * @param worker Thread entry point returning NULL on success, non-NULL on error.
- * @param context Borrowed argument passed to each worker and kept alive until join.
- * @return EXIT_SUCCESS or EXIT_FAILURE for a creation or worker error.
- *         On a join error, exits the process to avoid returning with live workers.
+ * Создаёт пять присоединяемых потоков и вызывает pthread_join для всех созданных потоков.
+ * @param worker Указатель на функцию потока, возвращающую NULL при успехе
+ *               или ненулевой указатель при ошибке.
+ * @param context Указатель на общие данные потоков, действительный до завершения pthread_join.
+ * @return EXIT_SUCCESS при успехе или EXIT_FAILURE при ошибке создания либо работы потока.
+ *         При ошибке pthread_join завершает процесс.
  */
 static inline int run_threads(void *(*worker)(void *), void *context)
 {

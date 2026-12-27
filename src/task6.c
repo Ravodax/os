@@ -12,10 +12,10 @@ static pthread_spinlock_t spinlock;
 static pthread_rwlock_t rwlock = PTHREAD_RWLOCK_INITIALIZER;
 
 /**
- * Acquire the selected lock or release it if the worker already holds it.
- * @param kind Synchronization primitive used by the current experiment.
- * @param acquire Nonzero to acquire exclusive access, zero to release it.
- * @return 0 on success or a pthread error number. Invalid kinds terminate.
+ * Захватывает выбранную блокировку или освобождает её, если поток уже её удерживает.
+ * @param kind Тип блокировки, выбранный для текущего запуска.
+ * @param acquire Ненулевое значение для захвата, ноль для освобождения.
+ * @return 0 при успехе или код ошибки pthread. При неизвестном типе вызывает abort.
  */
 static int change_lock(enum lock_kind kind, int acquire)
 {
@@ -31,9 +31,10 @@ static int change_lock(enum lock_kind kind, int acquire)
 }
 
 /**
- * Increment the shared counter under the lock selected for this run.
- * @param context Pointer to the experiment shared by all workers.
- * @return NULL on success or context after reporting a lock error.
+ * Увеличивает общий счётчик под выбранной блокировкой.
+ * @param context Указатель на общую для всех потоков структуру experiment.
+ * @return NULL при успехе или context после ошибки захвата блокировки.
+ *         При ошибке освобождения блокировки завершает процесс.
  */
 static void *increment_safely(void *context)
 {
@@ -57,10 +58,11 @@ static void *increment_safely(void *context)
 }
 
 /**
- * Run a counter experiment using one lock and check its final value.
- * @param kind Lock to use for all increments in this run.
- * @param label NUL-terminated name printed with the count.
- * @return EXIT_SUCCESS for an exact count or EXIT_FAILURE on a thread or count error.
+ * Запускает потоки с одной блокировкой и проверяет итоговое значение счётчика.
+ * @param kind Тип блокировки для всех инкрементов в этом запуске.
+ * @param label Строка с названием блокировки, оканчивающаяся нулевым байтом.
+ * @return EXIT_SUCCESS при точном результате или EXIT_FAILURE при ошибке потока
+ *         либо расхождении счётчика с ожидаемым значением.
  */
 static int run_experiment(enum lock_kind kind, const char *label)
 {
@@ -75,9 +77,10 @@ static int run_experiment(enum lock_kind kind, const char *label)
 }
 
 /**
- * Compare mutex, spin lock and write-lock protection in three independent runs.
- * @return EXIT_SUCCESS if all three runs match the expected count and cleanup
- *         succeeds, or EXIT_FAILURE on a thread, lock or count error.
+ * Проверяет мьютекс, спин-блокировку и rwlock в режиме записи в трёх отдельных запусках.
+ * @return EXIT_SUCCESS при точном результате всех трёх запусков и успешном
+ *         уничтожении блокировок. При ошибке потоков, блокировок или счётчика
+ *         возвращает EXIT_FAILURE.
  */
 int main(void)
 {

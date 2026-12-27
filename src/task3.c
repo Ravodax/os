@@ -5,10 +5,10 @@
 #include <string.h>
 
 /**
- * Split a line into arguments in place, handling quotes and backslash escapes.
- * @param line Writable, NUL-terminated command line.
- * @param arguments Output array with room for at least strlen(line) + 1 pointers.
- * @return 0 on success or -1 for an unterminated quote or dangling escape.
+ * Разбивает строку на аргументы в том же буфере с учётом кавычек и экранирования.
+ * @param line Изменяемая строка команды, оканчивающаяся нулевым байтом.
+ * @param arguments Выходной массив для как минимум strlen(line) + 1 указателей.
+ * @return 0 при успехе или -1 при незакрытой кавычке либо незавершённом экранировании.
  */
 static int parse_command(char *line, char **arguments)
 {
@@ -52,9 +52,9 @@ static int parse_command(char *line, char **arguments)
 }
 
 /**
- * Execute an external command in a child and wait for it to finish.
- * @param arguments NULL-terminated vector beginning with the program name.
- * @return None. Fork, exec and wait errors are reported to stderr.
+ * Запускает внешнюю команду в дочернем процессе и ждёт её завершения.
+ * @param arguments Массив аргументов с именем программы в начале и NULL в конце.
+ * @return Без возвращаемого значения. Ошибки fork, execvp и waitpid выводятся в stderr.
  */
 static void run_command(char **arguments)
 {
@@ -75,9 +75,10 @@ static void run_command(char **arguments)
 }
 
 /**
- * Read and execute commands until a standalone exit command or EOF.
- * @return EXIT_SUCCESS on normal exit or EXIT_FAILURE on an I/O or allocation
- *         error. Malformed commands are reported and skipped.
+ * Читает и выполняет команды до отдельной команды exit или конца ввода.
+ * @return EXIT_SUCCESS при штатном выходе или EXIT_FAILURE при ошибке ввода-вывода
+ *         либо выделения памяти. При ошибке синтаксиса печатает сообщение
+ *         и переходит к следующей строке.
  */
 int main(void)
 {

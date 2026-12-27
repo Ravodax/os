@@ -8,9 +8,9 @@
 #include <unistd.h>
 
 /**
- * Print a process label, PID and PPID, and flush the output before another fork.
- * @param label NUL-terminated label identifying this process.
- * @return 0 on success or -1 on an output error (errno is set).
+ * Печатает метку процесса, его PID и PPID и сбрасывает буфер вывода перед fork.
+ * @param label Строка с меткой процесса, оканчивающаяся нулевым байтом.
+ * @return 0 при успехе или -1 при ошибке вывода с установкой errno.
  */
 static inline int print_process(const char *label)
 {
@@ -22,10 +22,10 @@ static inline int print_process(const char *label)
 }
 
 /**
- * Wait for a specific child, retrying after interruption by a signal.
- * @param child PID returned by fork in the parent.
- * @param status Pointer to storage for the encoded child status.
- * @return 0 on success or -1 if waitpid fails (details printed to stderr).
+ * Ожидает указанный дочерний процесс и повторяет вызов при прерывании сигналом.
+ * @param child PID, возвращённый функцией fork в родительском процессе.
+ * @param status Указатель на int для записи закодированного статуса завершения.
+ * @return 0 при успехе или -1 при ошибке waitpid с сообщением в stderr.
  */
 static inline int wait_for_child(pid_t child, int *status)
 {

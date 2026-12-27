@@ -3,9 +3,9 @@
 static int output_error;
 
 /**
- * Print this worker's POSIX thread identifier on Linux.
- * @param context Unused argument, passed as NULL.
- * @return NULL on success or a non-NULL marker for an output error.
+ * Печатает POSIX-идентификатор текущего потока в Linux.
+ * @param context Неиспользуемый указатель. При вызове передаётся NULL.
+ * @return NULL при успехе или ненулевой указатель при ошибке вывода.
  */
 static void *print_thread_id(void *context)
 {
@@ -18,8 +18,8 @@ static void *print_thread_id(void *context)
 }
 
 /**
- * Start five workers and wait for their identifiers to be printed.
- * @return EXIT_SUCCESS on completion or EXIT_FAILURE on a thread or output error.
+ * Запускает пять потоков и ждёт завершения печати их идентификаторов.
+ * @return EXIT_SUCCESS при успехе или EXIT_FAILURE при ошибке потока либо вывода.
  */
 int main(void)
 {

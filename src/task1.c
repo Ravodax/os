@@ -3,9 +3,10 @@
 #include <stdlib.h>
 
 /**
- * Start one child, print both process identities, and report how the child ended.
- * @return EXIT_SUCCESS after reaping the child, EXIT_FAILURE on a system or
- *         output error. A child terminated by a signal is reported and fails.
+ * Создаёт дочерний процесс, печатает PID и PPID обоих процессов и статус потомка.
+ * @return EXIT_SUCCESS при получении ожидаемого кода потомка. Возвращает
+ *         EXIT_FAILURE при системной ошибке, ошибке вывода или неожиданном
+ *         статусе потомка. При завершении по сигналу печатает его номер.
  */
 int main(void)
 {

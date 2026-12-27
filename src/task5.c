@@ -1,9 +1,9 @@
 #include "threads.h"
 
 /**
- * Repeatedly increment a shared counter without synchronization.
- * @param context Pointer to the shared volatile unsigned long counter.
- * @return NULL after the loop. The intentional data race is undefined behavior.
+ * Многократно увеличивает общий счётчик без синхронизации.
+ * @param context Указатель на общий счётчик типа volatile unsigned long.
+ * @return NULL после цикла. Намеренная гонка данных приводит к неопределённому поведению.
  */
 static void *increment_unsafely(void *context)
 {
@@ -15,9 +15,9 @@ static void *increment_unsafely(void *context)
 }
 
 /**
- * Run the data race demonstration and print observed and expected counts.
- * @return EXIT_SUCCESS when all workers finish or EXIT_FAILURE on a thread error.
- *         The result of the intentional data race is not guaranteed by C.
+ * Демонстрирует гонку данных и печатает фактическое и ожидаемое значения счётчика.
+ * @return EXIT_SUCCESS после завершения всех потоков или EXIT_FAILURE при ошибке потока.
+ *         Из-за гонки данных результат программы не определён стандартом C.
  */
 int main(void)
 {

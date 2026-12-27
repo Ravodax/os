@@ -1,4 +1,4 @@
-"""Integration tests for the six lab programs."""
+"""Интеграционные тесты для шести программ лабораторной работы."""
 
 import os
 from pathlib import Path
@@ -12,9 +12,11 @@ EXPECTED_INCREMENTS = 1_000_000
 
 
 def run_program(number: int, input_text: str = "") -> subprocess.CompletedProcess:
-    """Run task number with the given stdin text and return its captured result.
+    """Запускает задание number с текстом input_text на стандартном вводе.
 
-    Raises OSError on a launch error or TimeoutExpired after ten seconds.
+    Возвращает результат процесса с кодом выхода, stdout и stderr.
+
+    Возбуждает OSError при ошибке запуска или TimeoutExpired через десять секунд.
     """
     return subprocess.run(
         [str(BUILD / f"task{number}")],
@@ -27,19 +29,19 @@ def run_program(number: int, input_text: str = "") -> subprocess.CompletedProces
 
 
 class LabTests(unittest.TestCase):
-    """Check observable process, interpreter and thread behavior."""
+    """Проверяет поведение процессов, интерпретатора и потоков через запуск программ."""
 
     def completed(self, number: int, input_text: str = "") -> subprocess.CompletedProcess:
-        """Run task number with stdin text and return its successful result.
+        """Запускает задание number с текстом input_text и возвращает результат процесса.
 
-        Fails the test if the program returns a nonzero exit code.
+        Тест завершается ошибкой при ненулевом коде выхода программы.
         """
         result = run_program(number, input_text)
         self.assertEqual(result.returncode, 0, result.stderr)
         return result
 
     def test_child_status(self) -> None:
-        """Check child parentage and the decoded exit status."""
+        """Проверяет связь PID и PPID и расшифрованный статус завершения потомка."""
         lines = self.completed(1).stdout.splitlines()
         self.assertEqual(len(lines), 3)
         parent = re.fullmatch(r"parent: pid=(\d+) ppid=(\d+)", lines[0])
@@ -51,7 +53,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual(lines[2], "child exited with status=42")
 
     def test_process_tree(self) -> None:
-        """Check all six unique identifiers and their parent links."""
+        """Проверяет шесть уникальных PID и связи процессов с родителями."""
         lines = self.completed(2).stdout.splitlines()
         self.assertEqual(len(lines), 6)
         processes = {}
@@ -75,7 +77,7 @@ class LabTests(unittest.TestCase):
             self.assertEqual(processes[child][1], processes[parent][0])
 
     def test_shell_waits_and_exits(self) -> None:
-        """Check command order, option passing and the exit command."""
+        """Проверяет порядок выполнения команд, передачу опций и команду exit."""
         result = self.completed(
             3,
             "sh -c 'sleep 0.2; printf first'\n"
@@ -87,7 +89,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual(result.stderr, "")
 
     def test_shell_quoting_and_eof(self) -> None:
-        """Check blank input, quoting, escaping, long input and EOF."""
+        """Проверяет пустые строки, кавычки, экранирование, длинный ввод и конец файла."""
         long_argument = "x" * 4096
         result = self.completed(
             3,
@@ -102,7 +104,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual(self.completed(3).stdout, "")
 
     def test_shell_recovers_from_errors(self) -> None:
-        """Check invalid syntax, failed execution and recovery."""
+        """Проверяет обработку ошибок синтаксиса и запуска и продолжение работы."""
         result = self.completed(
             3,
             "printf 'missing quote\n"
@@ -117,7 +119,7 @@ class LabTests(unittest.TestCase):
         self.assertIn("/does-not-exist-lab3-test", result.stderr)
 
     def test_thread_ids(self) -> None:
-        """Check that five different POSIX thread identifiers were printed."""
+        """Проверяет вывод пяти различных идентификаторов потоков POSIX."""
         lines = self.completed(4).stdout.splitlines()
         self.assertEqual(len(lines), 5)
         for line in lines:
@@ -125,14 +127,14 @@ class LabTests(unittest.TestCase):
         self.assertEqual(len(set(lines)), 5)
 
     def test_unsafe_counter_reports_counts(self) -> None:
-        """Check the report format and target without assuming a race outcome."""
+        """Проверяет формат отчёта и ожидаемое число инкрементов при гонке."""
         self.assertRegex(
             self.completed(5).stdout,
             rf"\Aunsafe: actual=\d+ expected={EXPECTED_INCREMENTS}\n\Z",
         )
 
     def test_synchronized_counters_match(self) -> None:
-        """Require the exact expected count independently for all three locks."""
+        """Проверяет точное значение счётчика для каждой из трёх блокировок."""
         self.assertEqual(
             self.completed(6).stdout.splitlines(),
             [

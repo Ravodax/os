@@ -11,10 +11,10 @@ static const char *const labels[PROCESS_COUNT] = {
 static const int parent_index[PROCESS_COUNT] = { -1, 0, 0, 1, 1, 2 };
 
 /**
- * Print a tree node, start its direct children, then reap every started child.
- * @param index Index of the current process in labels and parent_index.
- * @return EXIT_SUCCESS for a completed subtree or EXIT_FAILURE on a fork,
- *         output or wait error or if a child fails.
+ * Печатает данные текущего процесса, создаёт его прямых потомков и ожидает каждого.
+ * @param index Индекс текущего процесса в массивах labels и parent_index.
+ * @return EXIT_SUCCESS при успешном завершении всей ветви или EXIT_FAILURE
+ *         при ошибке создания, вывода, ожидания или завершения потомка.
  */
 static int run_process(int index)
 {
@@ -55,8 +55,8 @@ static int run_process(int index)
 }
 
 /**
- * Run the root of the six-process tree.
- * @return EXIT_SUCCESS when all descendants finish, EXIT_FAILURE on error.
+ * Запускает корневой узел дерева из шести процессов.
+ * @return EXIT_SUCCESS после успешного завершения всех потомков или EXIT_FAILURE при ошибке.
  */
 int main(void)
 {
