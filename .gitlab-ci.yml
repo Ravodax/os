@@ -1,0 +1,33 @@
+image: ubuntu:22.04
+
+stages:
+  - build
+  - lint
+  - test
+
+default:
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y --no-install-recommends build-essential cppcheck python3
+
+build:
+  stage: build
+  script:
+    - make build
+  artifacts:
+    paths:
+      - build/
+    expire_in: 1 week
+
+lint:
+  stage: lint
+  dependencies: []
+  script:
+    - make lint
+
+test:
+  stage: test
+  dependencies:
+    - build
+  script:
+    - make test
