@@ -22,7 +22,10 @@ clean:
 	rm -rf build
 
 lint:
-	cppcheck --std=c11 --platform=unix64 --enable=warning,style,performance,portability --error-exitcode=1 $(CPPFLAGS) src
+	cppcheck --std=c11 --platform=unix64 --enable=warning,style,performance,portability --error-exitcode=1 $(CPPFLAGS) src tests
 
-test: build
-	python3 -m unittest discover -s tests -v
+build/test_lab3: tests/test_lab3.c | build-dir
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LDLIBS)
+
+test: build build/test_lab3
+	timeout 30s ./build/test_lab3

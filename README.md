@@ -11,12 +11,12 @@
 
 ## Окружение
 
-Проверено в Ubuntu 22.04 под WSL 2 с GCC 11.4.0, GNU Make 4.3,
-Python 3.10.12 и Cppcheck 2.7. Программы используют C11 и POSIX Threads.
+Проверено в Ubuntu 22.04 под WSL 2 с GCC 11.4.0, GNU Make 4.3
+и Cppcheck 2.7. Программы используют C11 и POSIX Threads.
 На Ubuntu зависимости можно установить через apt.
 
 ~~~sh
-sudo apt install build-essential cppcheck python3
+sudo apt install build-essential cppcheck
 ~~~
 
 ## Сборка и запуск
@@ -49,6 +49,7 @@ make test
 make lint
 ~~~
 
+Команда `make test` собирает и запускает восемь интеграционных тестов на C.
 Тесты проверяют коды завершения и связи PID/PPID, передачу опций и аргументов,
 ожидание команды, выход по EOF и exit, восстановление после ошибок ввода
 и запуска, идентификаторы пяти потоков и результат для каждой блокировки.

@@ -8,7 +8,7 @@ stages:
 default:
   before_script:
     - apt-get update -qq
-    - apt-get install -y --no-install-recommends build-essential cppcheck python3
+    - apt-get install -y --no-install-recommends build-essential cppcheck
 
 build:
   stage: build
